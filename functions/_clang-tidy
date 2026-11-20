@@ -3,7 +3,7 @@
 # LLVM version 22.1.1
 
 _clang-tidy() {
-  local -ar checks=(${(f)"$("$service" '--checks=*' --config-file=/dev/null --list-checks | sed -n -e 1d -e 's/\s*//g' -e '/^\s*$/d' -e 'p' -e 's/^/-/p')"})
+  local -ar checks=('-*' '*' ${(f)"$("$service" '--checks=*' --config-file=/dev/null --list-checks | sed -n -e 1d -e 's/\s*//g' -e '/^\s*$/d' -e 'p' -e 's/^/-/p')"})
 
   local -ar args=(
     '(- *)'{-h,--help}'[Display available options (--help-hidden for more)]'
